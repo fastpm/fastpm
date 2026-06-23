@@ -18,6 +18,7 @@ TEST_SOURCES = testpm.c \
                testlightcone.c \
                testangulargrid.c \
                testboxsphere.c \
+               testisw.c \
                testsubsample.c
 
 #			   testlightconeP.c
@@ -56,6 +57,10 @@ testlightcone : .objs/testlightcone.o $(LIBFASTPM_LIBS)
 	    $(LDFLAGS) $(GSL_LIBS) -lm
 
 testboxsphere: .objs/testboxsphere.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ \
+	    $(LDFLAGS) $(GSL_LIBS) -lm
+
+testisw: .objs/testisw.o $(LIBFASTPM_LIBS)
 	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ \
 	    $(LDFLAGS) $(GSL_LIBS) -lm
 
