@@ -84,6 +84,11 @@ test_lcdm_matches_finite_difference(void)
             2 * fastpm_isw_dpotential_factor_dloga(a, &c),
             1e-12,
             1e-12);
+    require_close("LCDM current-density source",
+            fastpm_isw_linear_density_source_dloga(a, &c),
+            fastpm_isw_temperature_source_dloga(a, &c) / fastpm_isw_phi_growth(a, &c) * (1 / a),
+            1e-12,
+            1e-12);
 
     require_true("LCDM FastPM-convention potential decays",
             fastpm_isw_dpotential_factor_dloga(a, &c) < 0);

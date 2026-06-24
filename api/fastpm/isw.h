@@ -30,4 +30,27 @@ fastpm_isw_dpotential_factor_dloga(double a, FastPMCosmology * c);
 double
 fastpm_isw_temperature_source_dloga(double a, FastPMCosmology * c);
 
+/*
+ * UFalcon-style linear ISW source for an already evolved density field.
+ *
+ * UFalcon constructs dot(Phi) from the N-body density field and the linear
+ * growth rate, dot(Phi) ~ delta(a) [1 - d ln D / d ln a].  This helper is the
+ * FastPM-normalized source per logarithmic scale factor multiplying the current
+ * density contrast, with the inverse-Laplacian supplied by the map/spherical
+ * harmonic projection layer.
+ */
+double
+fastpm_isw_linear_density_source_dloga(double a, FastPMCosmology * c);
+
+typedef struct FastPMISWUFalconPaintData {
+    FastPMCosmology * cosmology;
+} FastPMISWUFalconPaintData;
+
+void
+fastpm_isw_ufalcon_hp_paintfunc(
+        FastPMStore * store,
+        ptrdiff_t i,
+        FastPMStore * map,
+        void * userdata);
+
 FASTPM_END_DECLS
