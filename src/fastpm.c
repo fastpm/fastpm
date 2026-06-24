@@ -1021,12 +1021,13 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
     if(write_isw) {
         int nslices = CONF(prr->lua, lc_usmesh_nslices);
         int nside = CONF(prr->lua, lc_usmesh_healpix_nside);
-        FastPMISWUFalconPaintData iswdata = {
-            .cosmology = fastpm->cosmology,
-        };
-        fastpm_snapshot_paint_hpmap(lcevent->p, nside, nslices,
-                fastpm_isw_ufalcon_hp_paintfunc, &iswdata, iswmap, fastpm->comm);
-        fastpm_store_set_name(iswmap, "ISW");
+        int64_t npix = nside2npix(nside);
+        fastpm_store_init(iswmap, "DeltaT_ISW", map->np_upper,
+                COLUMN_ID | COLUMN_AEMIT | COLUMN_MASS | COLUMN_RMOM,
+                FASTPM_MEMORY_FLOATING);
+        fastpm_store_copy(map, iswmap);
+        fastpm_isw_delta_t_from_hpmap(iswmap, nslices, npix,
+                fastpm->cosmology, fastpm->comm);
     }
 
     if(CONF(prr->lua, write_fof)) {
@@ -1157,7 +1158,7 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
             int64_t nslices = CONF(prr->lua, lc_usmesh_nslices);
             int64_t npix = nside2npix(nside);
             char * scheme = "RING";
-            char * convention = "UFalcon linear density-shell source; Mass column stores mass * 3 Omega_m (f-1) / a";
+            char * convention = "UFalcon-style DeltaT_ISW shell map; Mass column stores Delta T in K from shell overdensity * Tcmb * 3 Omega_m (1-f) / a * dln(a)";
             write_snapshot_attr(filebase, iswmap->name, "healpix.nside", &nside, "i8", 1, fastpm->comm);
             write_snapshot_attr(filebase, iswmap->name, "healpix.npix", &npix, "i8", 1, fastpm->comm);
             write_snapshot_attr(filebase, iswmap->name, "healpix.nslices", &nslices, "i8", 1, fastpm->comm);
@@ -1602,6 +1603,7 @@ take_a_snapshot(FastPMSolver * fastpm, RunData * prr)
     return 0;
 }
 
+
 static int
 check_lightcone(FastPMSolver * fastpm, FastPMInterpolationEvent * event, FastPMUSMesh * usmesh)
 {
@@ -1857,4 +1859,3 @@ read_powerspectrum(FastPMPowerSpectrum * ps, const char filename[], const double
     }
     return 0;
 }
-

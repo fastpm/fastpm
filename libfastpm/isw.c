@@ -1,3 +1,7 @@
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+
 #include <fastpm/libfastpm.h>
 
 double
@@ -48,7 +52,68 @@ fastpm_isw_linear_density_source_dloga(double a, FastPMCosmology * c)
     FastPMGrowthInfo growth_info;
     fastpm_growth_info_init(&growth_info, a, c);
     return 3 * Omega_source(1, c)
-         * (a * DGrowthFactorDa(&growth_info) / growth_info.D1 - 1) / a;
+         * (1 - a * DGrowthFactorDa(&growth_info) / growth_info.D1) / a;
+}
+
+void
+fastpm_isw_delta_t_from_hpmap(
+        FastPMStore * map,
+        int64_t nslice,
+        int64_t npix,
+        FastPMCosmology * cosmology,
+        MPI_Comm comm)
+{
+    int64_t local_max_slice = -1;
+    for (ptrdiff_t i = 0; i < map->np; i++) {
+        int64_t slice = map->id[i] / npix;
+        if (slice > local_max_slice) {
+            local_max_slice = slice;
+        }
+    }
+
+    int64_t max_slice = -1;
+    MPI_Allreduce(&local_max_slice, &max_slice, 1, MPI_LONG_LONG, MPI_MAX, comm);
+
+    size_t nbins = nslice;
+    if (max_slice + 1 > nbins) {
+        nbins = max_slice + 1;
+    }
+
+    double * local_mass = calloc(nbins, sizeof(local_mass[0]));
+    double * total_mass = calloc(nbins, sizeof(total_mass[0]));
+
+    for (ptrdiff_t i = 0; i < map->np; i++) {
+        int64_t slice = map->id[i] / npix;
+        if (slice >= 0 && slice < nbins) {
+            local_mass[slice] += map->mass[i];
+        }
+    }
+
+    MPI_Allreduce(local_mass, total_mass, nbins, MPI_DOUBLE, MPI_SUM, comm);
+
+    for (ptrdiff_t i = 0; i < map->np; i++) {
+        int64_t slice = map->id[i] / npix;
+        double mean_mass = 0;
+        if (slice >= 0 && slice < nbins) {
+            mean_mass = total_mass[slice] / npix;
+        }
+
+        if (mean_mass > 0) {
+            double a = map->aemit[i];
+            double delta = map->mass[i] / mean_mass - 1;
+            double dloga = 1. / (nslice * a);
+            map->mass[i] = cosmology->T_cmb
+                         * fastpm_isw_linear_density_source_dloga(a, cosmology)
+                         * delta
+                         * dloga;
+        } else {
+            map->mass[i] = 0;
+        }
+        map->rmom[i] = 0;
+    }
+
+    free(local_mass);
+    free(total_mass);
 }
 
 void

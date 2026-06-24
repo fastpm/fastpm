@@ -42,6 +42,14 @@ fastpm_isw_temperature_source_dloga(double a, FastPMCosmology * c);
 double
 fastpm_isw_linear_density_source_dloga(double a, FastPMCosmology * c);
 
+void
+fastpm_isw_delta_t_from_hpmap(
+        FastPMStore * map,
+        int64_t nslice,
+        int64_t npix,
+        FastPMCosmology * cosmology,
+        MPI_Comm comm);
+
 typedef struct FastPMISWUFalconPaintData {
     FastPMCosmology * cosmology;
 } FastPMISWUFalconPaintData;
