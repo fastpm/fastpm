@@ -18,7 +18,7 @@ Keep eight permanent front pages:
 Detailed plan: docs/isw-project-plan.md; reuse survey: docs/isw-code-survey.md;
 decisions and batch template: docs/isw-decisions.md. Start at ../PROJECT.md.
 Gates3a–3c pass within their documented scope; gate4 analytic rays also pass.
-Read isw-gate6f-results.md. Gates5a–5c pass in scope;11 active upstream shell suites pass locally. Batch14 quantifies volume/ensemble limits after bounded nonlinear projection; experimental contribution review is next. Production cosmological sky/ensemble, remote CI and PR remain open.
+Read isw-gate6f-results.md. Gates5a–5c pass in scope;11 active upstream shell suites pass locally. Batch15 local experimental contribution review passes after the volume/ensemble assessment. Candidate99b96827 is pushed; remote CI awaits approval to enable fork Actions. Production cosmological sky/ensemble, remote CI and PR remain open.
 Freeze each batch and retain validation gates.
 
 Then show work sessions and batches in chronological order (oldest first).
@@ -33,7 +33,7 @@ Current history: isw_20261216_cover, then isw_20261216_b01_cover and all batch-0
 slides, then isw_20261216_b02_cover and all batch-02 slides, then
 isw_20261216_b03_cover and all batch-03 slides. Then isw_20261217_cover,
 isw_20261217_b04_cover and all batch04 slides, then isw_20261217_b05_cover
-and all batch05 slides, then isw_20261217_b06_cover and all batch06 slides, then isw_20261217_b07_cover and all batch07 slides, then isw_20261217_b08_cover and all batch08 slides, then isw_20261217_b09_cover and all batch09 slides, then isw_20261217_b10_cover and all batch10 slides, then isw_20261217_b11_cover and all batch11 slides, then isw_20261217_b12_cover and all batch12 slides, then isw_20261217_b13_cover and all batch13 slides, then isw_20261217_b14_cover and all batch14 slides. Preserve the internal
+and all batch05 slides, then isw_20261217_b06_cover and all batch06 slides, then isw_20261217_b07_cover and all batch07 slides, then isw_20261217_b08_cover and all batch08 slides, then isw_20261217_b09_cover and all batch09 slides, then isw_20261217_b10_cover and all batch10 slides, then isw_20261217_b11_cover and all batch11 slides, then isw_20261217_b12_cover and all batch12 slides, then isw_20261217_b13_cover and all batch13 slides, then isw_20261217_b14_cover and all batch14 slides, then isw_20261217_b15_cover and all batch15 slides. Preserve the internal
 scientific narrative order of each batch. Retain distinct batches within a day.
 Update an existing record instead of duplicating it. Minor housekeeping or
 slide edits do not create a new scientific batch or cover. Use Asia/Tokyo dates.
@@ -92,4 +92,4 @@ should reconcile unreported major batches without duplicating session entries.
 
 ## Active authorization — 2026-12-17
 
-User authorized autonomous continuation through remaining validated stages, making informed decisions without repeated go prompts, until completion or an unresolved blocker. Keep all validation, evidence and reporting requirements. Latest batch: isw-gate6f-results.md. Volume/ensemble assessment passes in finite-k scope; next bounded batch: isw-batch-7-plan.md. See isw-external-reference-contract.md.
+User authorized autonomous continuation through remaining validated stages, making informed decisions without repeated go prompts, until completion or an unresolved blocker. Keep all validation, evidence and reporting requirements. Latest batch: isw-gate7-results.md. Local review passes; fork Actions enabling awaits specific approval. No remote CI or PR. Next: complete the remote release gate in isw-batch-7-plan.md. See isw-external-reference-contract.md.

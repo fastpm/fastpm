@@ -55,6 +55,8 @@ reference codes are neither vendored nor runtime dependencies.
 
 ## Release status
 
-Local review and CI-equivalent validation pass. The candidate has not yet been
-published at this preparation checkpoint; remote workflow results and the
-actual PR URL will be recorded in the batch15 report. Do not merge automatically.
+Local review and CI-equivalent validation pass. Candidate99b96827 was pushed
+without rewriting history to `liuxx479/fastpm:codex/isw-effect`. Actions is disabled
+on that fork; enabling it awaits specific user approval after automatic review
+rejected the setting change. No remote CI run or PR exists. The final draft PR
+must replace this preparation note with observed CI results. No automatic merge.

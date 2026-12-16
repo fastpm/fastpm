@@ -1,7 +1,8 @@
 # Gate7 / batch15 — experimental contribution review
 
 2026-12-17, Asia/Tokyo. Local review and expanded CI-equivalent controls PASS.
-Remote branch/CI/PR actions are pending; they are separate release gates.
+Candidate99b96827 is published to `liuxx479/fastpm:codex/isw-effect`.
+Remote CI is blocked because Actions is disabled on the fork; no PR is open.
 Production cosmological science is still open. Evidence:
 `validation/contribution-review-20261217/` relative to the project root.
 
@@ -51,9 +52,32 @@ SSH authentication to the existing liuxx479 fork succeeds. HTTPS API credentials
 are unavailable. Upstream master remains15b6c4fd; the fork contribution branch
 currently ends at the preserved prior HEADfb79f4c9. No force push is needed.
 
-## Next gate
+## Remote outcome and next gate
 
-Publish the reviewed candidate branch, observe remote CI, fix any concrete
-platform failure and rerun its affected controls. Create the requested draft
-PR after applicable gates pass if an authenticated API/browser is available.
-Update this record with observed outcomes, not intended actions.
+The fast-forward push succeeded fromfb79f4c9 to99b96827; no force push or history
+rewrite. The public API reports zero workflow runs and the signed-in browser
+confirms Actions is disabled on the fork. Automatic approval review rejected
+enabling Actions because that persistent code-execution/resource setting needs
+specific authorization. The user has been asked; the setting remains disabled.
+No attempt was made to bypass the rejection through another interface or by
+triggering an upstream workflow. Browser authentication is available for the
+future requested PR once its prerequisites pass.
+
+The local CI-equivalent run took24.80s. Source/ray native peak sum-rank RSS was
+at most84.6MiB; this is not a complete Python process-tree peak measurement.
+No physics thresholds changed. The package has six plots totaling0.802MB;
+raw scientific evidence and all failed runs remain outside the repository.
+
+After approval: enable the reviewed fork workflows, trigger a normal candidate
+push, observe Linux CI and fix any concrete platform failures. Only then create
+the experimental draft PR. No automatic merge. Production cosmological science
+remains a separate open campaign; see the project plan and volume assessment.
+
+
+## Documentation verification
+
+Native deck updated through batch15 (112 slides); zero structural issues and
+all10 changed/new pages visually checked.102 untouched historical pages are
+pixel-identical. Evidence and selected plot hashes are preserved. The original
+plan remains sound for an experimental contribution; production science remains
+explicitly outside the current validation claim.
