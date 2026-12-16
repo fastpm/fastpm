@@ -7,6 +7,19 @@ CI-Status
     :alt: Build Status
     :target: https://github.com/fastpm/fastpm/actions?query=workflow%3Amain
 
+Experimental ISW reference workflow
+-----------------------------------
+
+The optional ISW library APIs provide physically normalized source meshes and
+periodic ray integration. ``src/fastpm-isw-raytrace`` reads explicit versioned
+source meshes and rays, and writes dimensionless temperature shifts with
+provenance. See `the runnable offline example <docs/isw-offline.md>`_ and
+`validation index <docs/isw-validation.md>`_. Independent linear and bounded
+nonlinear source/map controls pass. These validate a reference implementation,
+not a general cosmological sky: production volume/resolution/ensemble studies,
+streaming and modified-FastPM/COLA validation remain open. The legacy
+density-only ISW map option is disabled.
+
 Introduction
 ------------
 

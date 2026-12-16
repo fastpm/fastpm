@@ -4,9 +4,9 @@ name: main
 
 on:
   push:
-    branches: [ '*', $default-branch ]
+    branches: [ '**' ]
   pull_request:
-    branches: [ $default-branch ]
+    branches: [ master ]
 
 jobs:
   build:
@@ -48,6 +48,7 @@ jobs:
           ./src/fastpm-lua
           ./src/fastpm-fof
           ./src/fastpm-rfof
+          ./src/fastpm-isw-raytrace
           ./tests/*
           ./Makefile.local
         retention-days: 5
@@ -83,6 +84,24 @@ jobs:
       run: |
         cd tests
         bash runtests.sh
+        ./testisw
+        mpirun -n 4 ./testisw
+        ./testiswstate --invalid
+        mpirun -n 4 ./testiswstate --invalid
+
+    - name: Independent ISW controls
+      run: |
+        python3 -m venv "$RUNNER_TEMP/isw-venv"
+        "$RUNNER_TEMP/isw-venv/bin/python" -m pip install numpy scipy matplotlib
+        "$RUNNER_TEMP/isw-venv/bin/python" tests/run-isw-ci.py --mpiexec mpirun --output "$RUNNER_TEMP/isw-controls"
+
+    - name: Upload ISW evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: isw-controls
+        path: ${{ runner.temp }}/isw-controls
+        retention-days: 5
 
 
   test-static:

@@ -15,7 +15,7 @@ FASTPM_LUA_SOURCES = fastpm-lua.c param.c lua-main.c lua-runtime.c lua-config.c
 FASTPM_FOF_SOURCES = fastpm-fof.c param-mpi.c param.c lua-main.c lua-runtime.c lua-config.c stacktrace.c
 FASTPM_RFOF_SOURCES = fastpm-rfof.c param-mpi.c param.c prepare.c lua-main.c lua-runtime.c lua-config.c stacktrace.c
 
-SOURCES = $(FASTPM_SOURCES) $(TEST_SOURCES)
+SOURCES = $(FASTPM_SOURCES) $(TEST_SOURCES) fastpm-isw-raytrace.c
 .PHONY: all
 
 LUASOURCES = \
@@ -28,7 +28,11 @@ LIBFASTPM_LIBS = ../libfastpmio/libfastpm-io.a ../libfastpm/libfastpm.a ../depen
 all: fastpm-lua \
      fastpm-fof \
      fastpm-rfof \
-     fastpm
+     fastpm \
+     fastpm-isw-raytrace
+
+fastpm-isw-raytrace: .objs/fastpm-isw-raytrace.o $(LIBFASTPM_LIBS)
+	$(CC) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
 
 fastpm-lua: $(FASTPM_LUA_SOURCES:%.c=.objs/%.o) ../lua/liblua.a $(LIBFASTPM_LIBS)
 	$(CC) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) -lm 
@@ -53,5 +57,5 @@ lua-config.c lua-config.h : $(LUASOURCES) make-lua-config.lua
 clean:
 	rm -rf .objs
 	rm -rf .deps
-	rm -rf fastpm fastpm-lua $(TESTS)
+	rm -rf fastpm fastpm-lua fastpm-isw-raytrace $(TESTS)
 

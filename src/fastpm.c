@@ -210,6 +210,13 @@ int main(int argc, char ** argv) {
         .pgdc_ks = CONF(prr->lua, pgdc_ks),
     };
 
+    if(CONF(prr->lua, lc_usmesh_isw)) {
+        fastpm_raise(-1, "lc_usmesh_isw is unavailable: the legacy shell-density "
+                "weight is not a physical DeltaT map (missing Poisson inversion "
+                "and distance normalization). Use the validated Fourier source "
+                "API; lightcone integration still requires validation.\n");
+    }
+
     if(CONF(prr->lua, compute_potential)) {
         config->ExtraAttributes |= COLUMN_POTENTIAL;
     }

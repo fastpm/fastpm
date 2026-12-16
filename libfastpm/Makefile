@@ -30,6 +30,7 @@ LIBSOURCES = libfastpm.c \
     FDinterp.c \
     cosmology.c \
     isw.c \
+    isw-ray.c \
     neutrinos_lra.c \
     horizon.c \
     powerspectrum.c \
