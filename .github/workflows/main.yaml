@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OMP_NUM_THREADS: 1
       OMPI_MCA_rmaps_base_no_oversubscribe: 0
@@ -37,7 +37,10 @@ jobs:
     - name: Build
       run: |
         cp Makefile.travis Makefile.local
-        make
+        make || {
+          grep -Ei 'error:|fatal|failed|undefined reference' depends/pfft-*.log | tail -60 || true
+          exit 1
+        }
 
     - name: Upload binaries
       uses: actions/upload-artifact@v4
@@ -55,7 +58,7 @@ jobs:
 
   unit-tests:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OMP_NUM_THREADS: 1
       OMPI_MCA_rmaps_base_no_oversubscribe: 0
@@ -106,7 +109,7 @@ jobs:
 
   test-static:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OMP_NUM_THREADS: 1
       OMPI_MCA_rmaps_base_no_oversubscribe: 0
@@ -144,7 +147,7 @@ jobs:
 
   test-lightcone:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OMP_NUM_THREADS: 1
       OMPI_MCA_rmaps_base_no_oversubscribe: 0
@@ -178,7 +181,7 @@ jobs:
 
   test-restarts:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       OMP_NUM_THREADS: 1
       OMPI_MCA_rmaps_base_no_oversubscribe: 0
