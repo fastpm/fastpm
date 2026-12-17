@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <math.h>
+#include <gsl/gsl_math.h>
 #include <string.h>
 #include <mpi.h>
 

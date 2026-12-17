@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <gsl/gsl_math.h>
 #include <float.h>
 #include <mpi.h>
 #include <fastpm/libfastpm.h>

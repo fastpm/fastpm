@@ -1,3 +1,6 @@
+#if defined(__linux__) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
 /* Bounded offline reference workflow for the validated ISW ray API.
  * See docs/isw-offline.md for the input contract and scientific limitations. */
 #include <stdio.h>

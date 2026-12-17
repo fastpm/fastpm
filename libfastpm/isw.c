@@ -1,4 +1,5 @@
 #include <math.h>
+#include <gsl/gsl_math.h>
 #include <stdint.h>
 #include <stdlib.h>
 
