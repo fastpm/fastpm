@@ -2,7 +2,7 @@
 
 2026-12-17, Asia/Tokyo. Local review and expanded CI-equivalent controls PASS.
 Candidate99b96827 is published to `liuxx479/fastpm:codex/isw-effect`.
-Remote CI is blocked because Actions is disabled on the fork; no PR is open.
+The fork workflow is now active. Linux validation is pending. No PR is open.
 Production cosmological science is still open. Evidence:
 `validation/contribution-review-20261217/` relative to the project root.
 
@@ -52,7 +52,7 @@ SSH authentication to the existing liuxx479 fork succeeds. HTTPS API credentials
 are unavailable. Upstream master remains15b6c4fd; the fork contribution branch
 currently ends at the preserved prior HEADfb79f4c9. No force push is needed.
 
-## Remote outcome and next gate
+## Initial remote outcome
 
 The fast-forward push succeeded fromfb79f4c9 to99b96827; no force push or history
 rewrite. The public API reports zero workflow runs and the signed-in browser
@@ -68,8 +68,11 @@ at most84.6MiB; this is not a complete Python process-tree peak measurement.
 No physics thresholds changed. The package has six plots totaling0.802MB;
 raw scientific evidence and all failed runs remain outside the repository.
 
-After approval: enable the reviewed fork workflows, trigger a normal candidate
-push, observe Linux CI and fix any concrete platform failures. Only then create
+## Linux validation retry
+
+The user enabled Actions. GitHub reports the main workflow active with no
+prior branch runs at 0e6820ea. This documentation push triggers the first
+Linux run on the unchanged scientific implementation. After it passes, create
 the experimental draft PR. No automatic merge. Production cosmological science
 remains a separate open campaign; see the project plan and volume assessment.
 
