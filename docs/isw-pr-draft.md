@@ -1,5 +1,7 @@
 # Draft PR preparation
 
+**17 December 2026 · Batch 16**  [Draft PR #128](https://github.com/fastpm/fastpm/pull/128) is open. [All five fork CI jobs](https://github.com/liuxx479/fastpm/actions/runs/49951546399) passed on a0eaa7ec. The deck now includes pages 113–115. See the project archive at validation/ci-portability-20261217/review.md. Earlier release and approval statements below describe the pre-submission checkpoint.
+
 Title: Add experimental ISW source and offline ray-integration APIs
 
 ## Problem and resulting behavior
@@ -32,7 +34,7 @@ existing result. The original three ISW commits remain in the branch history.
 - All11 active upstream shell suites pass locally. Expanded ISW CI-equivalent
   controls pass:258 manufactured source cases,60 sampler groups,2688 ray results,
   six signed/null offline integrals and29 invalid-input/path controls. Basic ISW
-  and invalid-state tests pass on1/4 ranks. Remote CI is pending at preparation.
+  and invalid-state tests pass on1/4 ranks. Linux CI subsequently passed on a0eaa7ec.
 
 Start with [the API guide](isw-api.md), [runnable example](isw-offline.md),
 [validation index](isw-validation.md), and [selected plots](isw-evidence/README.md).
@@ -55,8 +57,4 @@ reference codes are neither vendored nor runtime dependencies.
 
 ## Release status
 
-Local review and CI-equivalent validation pass. Candidate99b96827 was pushed
-without rewriting history to `liuxx479/fastpm:codex/isw-effect`. Actions is disabled
-on that fork; enabling it awaits specific user approval after automatic review
-rejected the setting change. No remote CI run or PR exists. The final draft PR
-must replace this preparation note with observed CI results. No automatic merge.
+The [submitted draft](https://github.com/fastpm/fastpm/pull/128) supersedes this preparation text. See the [Linux validation record](isw-gate7-results.md).

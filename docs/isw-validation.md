@@ -9,7 +9,7 @@ Production volume/resolution/ensemble, streaming and modified-FastPM/COLA remain
 Start with the [offline runnable example](isw-offline.md),
 [API integration guide](isw-api.md), [project plan](isw-project-plan.md), and
 [latest scope assessment](isw-gate6f-results.md). [Batch15 local contribution review](isw-gate7-results.md) passes;
-remote CI and PR status must be reported separately from local scientific passes.
+[Linux CI passed](https://github.com/liuxx479/fastpm/actions/runs/49951546399) before [draft PR #128](https://github.com/fastpm/fastpm/pull/128) opened. See [measured costs](isw-evidence/README.md#ray-test-costs).
 
 The dated entries below retain what was known at each batch. Their historical
 “next” or “open” statements are not the current status; later entries supersede

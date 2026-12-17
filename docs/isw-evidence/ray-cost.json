@@ -1,0 +1,86 @@
+[
+  {
+    "mesh": 16,
+    "ranks": 1,
+    "seconds": 0.5915671670227312,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 14905344
+  },
+  {
+    "mesh": 16,
+    "ranks": 2,
+    "seconds": 0.13313929201103747,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 30883840
+  },
+  {
+    "mesh": 16,
+    "ranks": 4,
+    "seconds": 0.34097295900573954,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 62902272
+  },
+  {
+    "mesh": 32,
+    "ranks": 1,
+    "seconds": 0.2585312919691205,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 15446016
+  },
+  {
+    "mesh": 32,
+    "ranks": 2,
+    "seconds": 0.20012125000357628,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 31240192
+  },
+  {
+    "mesh": 32,
+    "ranks": 4,
+    "seconds": 0.3618096249992959,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 63459328
+  },
+  {
+    "mesh": 64,
+    "ranks": 1,
+    "seconds": 0.9004321250249632,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 18096128
+  },
+  {
+    "mesh": 64,
+    "ranks": 2,
+    "seconds": 0.5384157499647699,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 34099200
+  },
+  {
+    "mesh": 64,
+    "ranks": 4,
+    "seconds": 0.7229288750095293,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 66314240
+  },
+  {
+    "mesh": 128,
+    "ranks": 1,
+    "seconds": 6.362971083028242,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 40542208
+  },
+  {
+    "mesh": 128,
+    "ranks": 2,
+    "seconds": 3.4949809170211665,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 56680448
+  },
+  {
+    "mesh": 128,
+    "ranks": 4,
+    "seconds": 2.8464064999716356,
+    "returncode": 0,
+    "sum_rank_peak_rss_bytes": 88723456
+  }
+]

@@ -1,8 +1,10 @@
 # Gate7 / batch15 — experimental contribution review
 
+**17 December 2026 · Batch 16**  [Draft PR #128](https://github.com/fastpm/fastpm/pull/128) is open. [All five fork CI jobs](https://github.com/liuxx479/fastpm/actions/runs/49951546399) passed on a0eaa7ec. The deck now includes pages 113–115. See the project archive at validation/ci-portability-20261217/review.md. Earlier release and approval statements below describe the pre-submission checkpoint.
+
 2026-12-17, Asia/Tokyo. Local review and expanded CI-equivalent controls PASS.
 Candidate99b96827 is published to `liuxx479/fastpm:codex/isw-effect`.
-The fork workflow is now active. Linux validation is pending. No PR is open.
+See the Linux validation results below.
 Production cosmological science is still open. Evidence:
 `validation/contribution-review-20261217/` relative to the project root.
 
@@ -52,35 +54,17 @@ SSH authentication to the existing liuxx479 fork succeeds. HTTPS API credentials
 are unavailable. Upstream master remains15b6c4fd; the fork contribution branch
 currently ends at the preserved prior HEADfb79f4c9. No force push is needed.
 
-## Initial remote outcome
+## Linux validation and submission
 
-The fast-forward push succeeded fromfb79f4c9 to99b96827; no force push or history
-rewrite. The public API reports zero workflow runs and the signed-in browser
-confirms Actions is disabled on the fork. Automatic approval review rejected
-enabling Actions because that persistent code-execution/resource setting needs
-specific authorization. The user has been asked; the setting remains disabled.
-No attempt was made to bypass the rejection through another interface or by
-triggering an upstream workflow. Browser authentication is available for the
-future requested PR once its prerequisites pass.
+The fork initially had Actions disabled. After the owner enabled it, three
+build attempts established the Linux result.
 
-The local CI-equivalent run took24.80s. Source/ray native peak sum-rank RSS was
-at most84.6MiB; this is not a complete Python process-tree peak measurement.
-No physics thresholds changed. The package has six plots totaling0.802MB;
-raw scientific evidence and all failed runs remain outside the repository.
+- [First attempt](https://github.com/liuxx479/fastpm/actions/runs/49950546877) failed because the single-precision FFTW MPI archive was missing. The dependency log did not establish why.
+- [Second attempt](https://github.com/liuxx479/fastpm/actions/runs/49951018887) built FFTW on Ubuntu 24.04. Strict C99 then rejected the undeclared M_PI constant.
+- [Third attempt](https://github.com/liuxx479/fastpm/actions/runs/49951546399) passed all five jobs on a0eaa7ec after using the GSL math header and enabling POSIX file declarations on Linux. The optional restart script remains skipped. The job span was 6 min 17 s.
 
-## Linux validation retry
-
-The user enabled Actions. GitHub reports the main workflow active with no
-prior branch runs at 0e6820ea. This documentation push triggers the first
-Linux run on the unchanged scientific implementation. After it passes, create
-the experimental draft PR. No automatic merge. Production cosmological science
-remains a separate open campaign; see the project plan and volume assessment.
-
-
-## Documentation verification
-
-Native deck updated through batch15 (112 slides); zero structural issues and
-all10 changed/new pages visually checked.102 untouched historical pages are
-pixel-identical. Evidence and selected plot hashes are preserved. The original
-plan remains sound for an experimental contribution; production science remains
-explicitly outside the current validation claim.
+Locally, all seven comparisons against earlier source, sampler, ray and
+constant metrics matched exactly after excluding timing. The measured
+[ray test costs](isw-evidence/README.md#ray-test-costs) cover 12 configurations.
+No tolerances changed. The [draft PR](https://github.com/fastpm/fastpm/pull/128)
+targets fastpm/fastpm master. Production volume and ensemble studies remain open.

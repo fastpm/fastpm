@@ -28,5 +28,11 @@
     "file": "gaussian-ensemble.png",
     "project_archive": "validation/volume-assessment-20261217/ensemble.png",
     "sha256": "bd7e095ae2e4bf25c8b99bca096d3de2e58f0a7c075d2a00d8a911695f7a7811"
+  },
+  {
+    "file": "ray-cost.png",
+    "project_archive": "validation/ci-portability-20261217/rays/runs.json",
+    "sha256": "dd15ac17cd5e14a4e241142ca22ced6b281b1d7476464a1b8b67ac8f1228c041",
+    "input_sha256": "606bad33789a8dc4b1ebf4688fc6404bdfa2db19ce67020565458bf5fcced289"
   }
 ]
