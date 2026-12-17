@@ -18,6 +18,15 @@ TEST_SOURCES = testpm.c \
                testlightcone.c \
                testangulargrid.c \
                testboxsphere.c \
+               testisw.c \
+               testiswstate.c \
+               testiswsource.c \
+               testiswevolved.c \
+               testiswray.c \
+               testiswraysegment.c \
+               testiswsky.c \
+               testiswtransfer.c \
+               testiswreference.c \
                testsubsample.c
 
 #			   testlightconeP.c
@@ -56,6 +65,34 @@ testlightcone : .objs/testlightcone.o $(LIBFASTPM_LIBS)
 	    $(LDFLAGS) $(GSL_LIBS) -lm
 
 testboxsphere: .objs/testboxsphere.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ \
+	    $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswreference: .objs/testiswreference.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswtransfer: .objs/testiswtransfer.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswsky: .objs/testiswsky.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswraysegment: .objs/testiswraysegment.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswray: .objs/testiswray.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswevolved: .objs/testiswevolved.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswsource: .objs/testiswsource.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testiswstate: .objs/testiswstate.o $(LIBFASTPM_LIBS)
+	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ $(LDFLAGS) $(GSL_LIBS) -lm
+
+testisw: .objs/testisw.o $(LIBFASTPM_LIBS)
 	$(CC) $(CPPFLAGS) $(OPTIMIZE) $(OPENMP) -o $@ $^ \
 	    $(LDFLAGS) $(GSL_LIBS) -lm
 

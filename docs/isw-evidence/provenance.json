@@ -1,0 +1,38 @@
+[
+  {
+    "file": "nonlinear-maps.png",
+    "project_archive": "validation/nonlinear-sky-20261217/maps.png",
+    "sha256": "97fde1e3bba2d4cce66930236c9e189faed9cd2f6e6c7c9fdb17b91804357544"
+  },
+  {
+    "file": "nonlinear-spectra.png",
+    "project_archive": "validation/nonlinear-sky-20261217/spectra.png",
+    "sha256": "b75a983639fac28867f7011f1afc931258bf87daee6444237064eaa56d0f24e1"
+  },
+  {
+    "file": "nonlinear-refinement.png",
+    "project_archive": "validation/nonlinear-sky-20261217/projection-validation.png",
+    "sha256": "4b1fec3cb6a15a937bc1a364fd6a556e261d77ad6b1673c8f4482d558ad8a6d5"
+  },
+  {
+    "file": "source-refinement.png",
+    "project_archive": "validation/gevolution-3d-20261217/source-validation.png",
+    "sha256": "ea135ce03c42689851d92079fc3ca41dc7b15201b72ce2bf53aea0f1ee5373c0"
+  },
+  {
+    "file": "missing-power.png",
+    "project_archive": "validation/volume-assessment-20261217/missing-power.png",
+    "sha256": "fb5ee31eba27d54d8a993dee79e0e2b56f17990bfde7a84be6c13e0a6672ea2a"
+  },
+  {
+    "file": "gaussian-ensemble.png",
+    "project_archive": "validation/volume-assessment-20261217/ensemble.png",
+    "sha256": "bd7e095ae2e4bf25c8b99bca096d3de2e58f0a7c075d2a00d8a911695f7a7811"
+  },
+  {
+    "file": "ray-cost.png",
+    "project_archive": "validation/ci-portability-20261217/rays/runs.json",
+    "sha256": "dd15ac17cd5e14a4e241142ca22ced6b281b1d7476464a1b8b67ac8f1228c041",
+    "input_sha256": "606bad33789a8dc4b1ebf4688fc6404bdfa2db19ce67020565458bf5fcced289"
+  }
+]

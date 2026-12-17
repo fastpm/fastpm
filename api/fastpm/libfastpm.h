@@ -74,6 +74,7 @@ typedef double (*fastpm_kernelfunc)(double x, double hsupport);
 
 #include "FDinterp.h"
 #include "cosmology.h"
+#include "isw.h"
 #include "horizon.h"
 #include "transfer.h"
 #include "initialcondition.h"

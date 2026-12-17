@@ -58,6 +58,7 @@ struct usmesh_ready_handler_data {
     FastPMHistogram cdm_hist[1];
     FastPMHistogram fof_hist[1];
     FastPMHistogram map_hist[1];
+    FastPMHistogram isw_hist[1];
 };
 
 static void
@@ -208,6 +209,13 @@ int main(int argc, char ** argv) {
         .pgdc_kl = CONF(prr->lua, pgdc_kl),
         .pgdc_ks = CONF(prr->lua, pgdc_ks),
     };
+
+    if(CONF(prr->lua, lc_usmesh_isw)) {
+        fastpm_raise(-1, "lc_usmesh_isw is unavailable: the legacy shell-density "
+                "weight is not a physical DeltaT map (missing Poisson inversion "
+                "and distance normalization). Use the validated Fourier source "
+                "API; lightcone integration still requires validation.\n");
+    }
 
     if(CONF(prr->lua, compute_potential)) {
         config->ExtraAttributes |= COLUMN_POTENTIAL;
@@ -853,6 +861,7 @@ _usmesh_ready_handler_free(void * userdata) {
     fastpm_histogram_destroy(data->cdm_hist);
     fastpm_histogram_destroy(data->fof_hist);
     fastpm_histogram_destroy(data->map_hist);
+    fastpm_histogram_destroy(data->isw_hist);
     free(data);
 }
 
@@ -958,6 +967,7 @@ prepare_lc(FastPMSolver * fastpm, RunData * prr,
         fastpm_histogram_init(data->cdm_hist, 0.0, 1.0, nslices + 1);
         fastpm_histogram_init(data->fof_hist, 0.0, 1.0, nslices + 1);
         fastpm_histogram_init(data->map_hist, 0.0, 1.0, nslices + 1);
+        fastpm_histogram_init(data->isw_hist, 0.0, 1.0, nslices + 1);
 
         fastpm_store_init(data->tail, p->name, 0, 0, FASTPM_MEMORY_FLOATING);
         data->tail->meta = p->meta;
@@ -990,6 +1000,7 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
     FastPMStore * tail = data->tail;
 
     FastPMStore map[1];
+    FastPMStore iswmap[1];
     FastPMStore halos[1];
     FastPMStore rhalos[1];
 
@@ -1005,11 +1016,25 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
 
     char * filebase = fastpm_strdup_printf(CONF(prr->lua, lc_write_usmesh));
 
-    if(CONF(prr->lua, lc_usmesh_healpix_nside)) {
+    int write_healpix = CONF(prr->lua, lc_usmesh_healpix_nside);
+    int write_isw = write_healpix && CONF(prr->lua, lc_usmesh_isw);
+
+    if(write_healpix) {
         // Make as many healpix map slices as nslice parameter.
         int nslices = CONF(prr->lua, lc_usmesh_nslices);
         int nside = CONF(prr->lua, lc_usmesh_healpix_nside);
         fastpm_snapshot_paint_hpmap(lcevent->p, nside, nslices, NULL, NULL, map, fastpm->comm);
+    }
+    if(write_isw) {
+        int nslices = CONF(prr->lua, lc_usmesh_nslices);
+        int nside = CONF(prr->lua, lc_usmesh_healpix_nside);
+        int64_t npix = nside2npix(nside);
+        fastpm_store_init(iswmap, "DeltaT_ISW", map->np_upper,
+                COLUMN_ID | COLUMN_AEMIT | COLUMN_MASS | COLUMN_RMOM,
+                FASTPM_MEMORY_FLOATING);
+        fastpm_store_copy(map, iswmap);
+        fastpm_isw_delta_t_from_hpmap(iswmap, nslices, npix,
+                fastpm->cosmology, fastpm->comm);
     }
 
     if(CONF(prr->lua, write_fof)) {
@@ -1052,8 +1077,11 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
     if(CONF(prr->lua, write_rfof)) {
         fastpm_sort_snapshot(rhalos, fastpm->comm, FastPMSnapshotSortByAEmit, 0);
     }
-    if(CONF(prr->lua, lc_usmesh_healpix_nside)) {
+    if(write_healpix) {
         fastpm_sort_snapshot(map, fastpm->comm, FastPMSnapshotSortByAEmit, 0);
+    }
+    if(write_isw) {
+        fastpm_sort_snapshot(iswmap, fastpm->comm, FastPMSnapshotSortByAEmit, 0);
     }
     LEAVE(sort);
 
@@ -1065,8 +1093,11 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
     if(CONF(prr->lua, write_rfof)) {
         fastpm_store_histogram_aemit_sorted(rhalos, data->fof_hist, fastpm->comm);
     }
-    if(CONF(prr->lua, lc_usmesh_healpix_nside)) {
+    if(write_healpix) {
         fastpm_store_histogram_aemit_sorted(map, data->map_hist, fastpm->comm);
+    }
+    if(write_isw) {
+        fastpm_store_histogram_aemit_sorted(iswmap, data->isw_hist, fastpm->comm);
     }
     LEAVE(indexing);
 
@@ -1108,7 +1139,7 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
         free(dataset_attrs);
         fastpm_store_destroy(rhalos);
     }
-    if(CONF(prr->lua, lc_usmesh_healpix_nside)) {
+    if(write_healpix) {
         if(lcevent->whence == TIMESTEP_START) {
             fastpm_store_write(map, filebase, "w", prr->cli->Nwriters, fastpm->comm);
             int64_t nside = CONF(prr->lua, lc_usmesh_healpix_nside);
@@ -1126,6 +1157,27 @@ usmesh_ready_handler(FastPMUSMesh * mesh, FastPMLCEvent * lcevent, struct usmesh
         write_aemit_hist(filebase, dataset_attrs, data->map_hist, fastpm->comm);
         free(dataset_attrs);
         fastpm_store_destroy(map);
+    }
+    if(write_isw) {
+        if(lcevent->whence == TIMESTEP_START) {
+            fastpm_store_write(iswmap, filebase, "w", prr->cli->Nwriters, fastpm->comm);
+            int64_t nside = CONF(prr->lua, lc_usmesh_healpix_nside);
+            int64_t nslices = CONF(prr->lua, lc_usmesh_nslices);
+            int64_t npix = nside2npix(nside);
+            char * scheme = "RING";
+            char * convention = "UFalcon-style DeltaT_ISW shell map; Mass column stores Delta T in K from shell overdensity * Tcmb * 3 Omega_m (1-f) / a * dln(a)";
+            write_snapshot_attr(filebase, iswmap->name, "healpix.nside", &nside, "i8", 1, fastpm->comm);
+            write_snapshot_attr(filebase, iswmap->name, "healpix.npix", &npix, "i8", 1, fastpm->comm);
+            write_snapshot_attr(filebase, iswmap->name, "healpix.nslices", &nslices, "i8", 1, fastpm->comm);
+            write_snapshot_attr(filebase, iswmap->name, "healpix.scheme", scheme, "S1", strlen(scheme) + 1, fastpm->comm);
+            write_snapshot_attr(filebase, iswmap->name, "isw.convention", convention, "S1", strlen(convention) + 1, fastpm->comm);
+        } else {
+            fastpm_store_write(iswmap, filebase, "a", prr->cli->Nwriters, fastpm->comm);
+        }
+        char * dataset_attrs = fastpm_strdup_printf("%s/.", iswmap->name);
+        write_aemit_hist(filebase, dataset_attrs, data->isw_hist, fastpm->comm);
+        free(dataset_attrs);
+        fastpm_store_destroy(iswmap);
     }
     LEAVE(io);
     free(filebase);
@@ -1558,6 +1610,7 @@ take_a_snapshot(FastPMSolver * fastpm, RunData * prr)
     return 0;
 }
 
+
 static int
 check_lightcone(FastPMSolver * fastpm, FastPMInterpolationEvent * event, FastPMUSMesh * usmesh)
 {
@@ -1813,5 +1866,3 @@ read_powerspectrum(FastPMPowerSpectrum * ps, const char filename[], const double
     }
     return 0;
 }
-
-
